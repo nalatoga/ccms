@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <title>Poultry Registry | Exhibition Manager</title>
+  <style>
+    :root{--bg:#f3f6fb;--panel:#fff;--ink:#172033;--muted:#718096;--line:#e5eaf2;--nav:#101827;--accent:#d97706;--accent2:#f59e0b;--green:#16835d;--red:#c2413b;--blue:#3159a6;--shadow:0 12px 32px rgba(18,32,56,.07)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+    aside{background:var(--nav);color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:26px}
+    .brand{display:flex;align-items:center;gap:12px;padding:0 8px}.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#fbbf24,#d97706);display:grid;place-items:center;font-size:22px;color:#251506}
+    .brand strong{display:block;font-size:16px;letter-spacing:.2px}.brand small{color:#aab4c5;font-size:11px}
+    .nav-label{color:#8290a5;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:0 12px;margin-bottom:7px}
+    .nav button{width:100%;border:0;background:transparent;color:#cbd5e1;text-align:left;padding:12px;border-radius:10px;margin:2px 0;display:flex;gap:12px;align-items:center}
+    .nav button.active,.nav button:hover{background:#253247;color:#fff}.nav .ico{width:20px;text-align:center}
+    .aside-note{margin-top:auto;border:1px solid #344154;border-radius:12px;padding:13px;color:#aeb9c9;font-size:11px}
+    main{min-width:0;padding:30px clamp(18px,4vw,48px) 50px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+    .eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.topbar h1{font-size:27px;margin:3px 0 0;letter-spacing:-.7px}.top-actions{display:flex;gap:9px;align-items:center}
+    .btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:10px 14px;font-weight:700;font-size:13px}.btn.primary{background:var(--nav);color:#fff;border-color:var(--nav)}.btn.gold{background:var(--accent);border-color:var(--accent);color:white}.btn.danger{color:var(--red);border-color:#f1d0ce}.btn.small{padding:6px 9px;font-size:12px}
+    .view{display:none}.view.active{display:block}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+    .stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat{padding:17px 18px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}.stat-icon{width:30px;height:30px;border-radius:9px;background:#fff3df;display:grid;place-items:center}.stat strong{display:block;font-size:28px;margin-top:7px;letter-spacing:-1px}.stat small{color:var(--muted);font-size:11px}
+    .panel{padding:20px;margin-bottom:17px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel-head h2{font-size:16px;margin:0}.panel-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+    .toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:11px;color:#596579;font-weight:750}.field input,.field select{width:100%;border:1px solid #dce3ed;border-radius:8px;padding:10px 11px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#d99a32;box-shadow:0 0 0 3px #fceccf}.search{flex:1;min-width:190px}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:760px}th{background:#f8fafc;color:#68758a;font-size:10px;letter-spacing:.7px;text-transform:uppercase;text-align:left;padding:12px 13px}td{padding:12px 13px;border-top:1px solid var(--line);font-size:12px}tbody tr:hover{background:#fbfcfe}.entry-name{font-weight:800;font-size:13px}.sub{display:block;color:var(--muted);font-size:11px}.pill{display:inline-flex;padding:4px 8px;border-radius:99px;background:#eef3ff;color:#3159a6;font-size:10px;font-weight:800}.pill.cock{background:#f2edff;color:#7046a8}.pill.category{background:#fff4df;color:#9a5b00}.actions{display:flex;gap:5px}
+    .empty{text-align:center;padding:36px;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:4px}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.form-grid .full{grid-column:1/-1}.section-label{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:8px;margin-top:6px;font-size:11px;font-weight:850;color:#9a620c;letter-spacing:1px;text-transform:uppercase}
+    .form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.hint{font-size:11px;color:var(--muted);margin-top:4px}.notice{padding:12px 14px;border-radius:10px;background:#fff8e9;color:#80510b;font-size:12px;margin-bottom:15px;border:1px solid #f5e4c3}
+    .report-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.report-card{border:1px solid var(--line);border-radius:12px;padding:15px}.report-card strong{font-size:22px;display:block}.report-card span{color:var(--muted);font-size:11px}
+    .toast{position:fixed;right:20px;bottom:20px;background:#142033;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:20;font-size:13px}.toast.show{opacity:1;transform:translateY(0)}
+    .modal-backdrop{display:none;position:fixed;inset:0;background:#10182799;z-index:10;align-items:center;justify-content:center;padding:16px}.modal-backdrop.show{display:flex}.modal{width:min(680px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 25px 80px #0004}.modal h2{margin:0 0 4px;font-size:20px}.modal>p{color:var(--muted);font-size:12px;margin:0 0 18px}
+    .mobile-menu{display:none}.footer-note{font-size:11px;color:var(--muted);margin-top:12px}
+    @media(max-width:850px){.app{grid-template-columns:1fr}aside{padding:13px 15px;display:block}.brand{padding:0}.nav{display:flex;gap:5px;overflow:auto;margin-top:12px}.nav-label,.aside-note{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px;font-size:12px}.nav .ico{display:none}main{padding:22px 15px 40px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.topbar{align-items:flex-start;flex-direction:column}.topbar h1{font-size:23px}.top-actions{width:100%}.top-actions .btn{flex:1}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.report-grid{grid-template-columns:repeat(2,1fr)}.panel{padding:15px}.stat{padding:14px}.stat strong{font-size:24px}}
+    @media print{aside,.top-actions,.toolbar,.actions,.btn,.footer-note{display:none!important}.app{display:block}main{padding:0}.view{display:none!important}#entriesView{display:block!important}.panel,.stat{box-shadow:none}.table-wrap{overflow:visible}table{min-width:0}td,th{font-size:9px;padding:6px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="brand-mark">🐓</div><div><strong>Poultry Registry</strong><small>EXHIBITION MANAGER</small></div></div>
+    <div class="nav">
+      <div class="nav-label">WORKSPACE</div>
+      <button class="active" data-view="dashboard"><span class="ico">▦</span>Dashboard</button>
+      <button data-view="entries"><span class="ico">☷</span>Entries</button>
+      <button data-view="reports"><span class="ico">▤</span>Reports</button>
+    </div>
+    <div class="aside-note">Local demo version<br>Records are saved in this browser on this device. Export a backup regularly.</div>
+  </aside>
+  <main>
+    <div class="topbar">
+      <div><div class="eyebrow">Poultry records</div><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="top-actions"><button class="btn" id="exportBtn">↓ Export CSV</button><button class="btn primary" id="addBtn">＋ Add entry</button></div>
+    </div>
+
+    <section class="view active" id="dashboardView">
+      <div class="stats">
+        <div class="stat"><div class="stat-top">Total entries <span class="stat-icon">☷</span></div><strong id="totalStat">0</strong><small>All registered poultry</small></div>
+        <div class="stat"><div class="stat-top">Stag entries <span class="stat-icon">🐓</span></div><strong id="stagStat">0</strong><small>Registered Stag records</small></div>
+        <div class="stat"><div class="stat-top">Cock entries <span class="stat-icon">◈</span></div><strong id="cockStat">0</strong><small>Registered Cock records</small></div>
+        <div class="stat"><div class="stat-top">Categories <span class="stat-icon">▦</span></div><strong>5</strong><small>Stag category types</small></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h2>Recently registered</h2><p>Latest entries added to the registry</p></div><button class="btn small" id="allEntriesBtn">View all entries →</button></div>
+        <div id="recentTable"></div>
+      </div>
+      <div class="notice"><b>Important:</b> This system is for poultry registration and non-contact exhibition recordkeeping. It does not create fight pairings, opponent lists, or match schedules.</div>
+    </section>
+
+    <section class="view" id="entriesView">
+      <div class="panel">
+        <div class="panel-head"><div><h2>Entry directory</h2><p>Search, filter, update, and manage registered records</p></div><span class="pill" id="entryCount">0 RECORDS</span></div>
+        <div class="toolbar">
+          <div class="field search"><label>SEARCH</label><input id="searchInput" placeholder="Search entry, owner, or address…"></div>
+          <div class="field" style="min-width:130px"><label>TYPE</label><select id="typeFilter"><option value="">All types</option><option>STAG</option><option>COCK</option></select></div>
+          <div class="field" style="min-width:145px"><label>CATEGORY</label><select id="categoryFilter"><option value="">All categories</option><option>EARLYBIRD</option><option>LOCAL</option><option>NATIONAL</option><option>LATEBORN</option><option>GENESIS</option></select></div>
+        </div>
+        <div id="entriesTable"></div>
+        <div class="footer-note">Tip: Use Export CSV to save a copy of your registry.</div>
+      </div>
+    </section>
+
+    <section class="view" id="reportsView">
+      <div class="panel">
+        <div class="panel-head"><div><h2>Registry summary</h2><p>Overview of your saved records</p></div><button class="btn small" onclick="window.print()">Print report</button></div>
+        <div class="report-grid" id="reportGrid"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h2>Stag category breakdown</h2><p>Number of entries recorded in each category</p></div></div>
+        <div id="categoryBreakdown"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="entryModal">
+  <div class="modal">
+    <h2 id="modalTitle">Add new entry</h2><p>Enter the poultry and owner details below.</p>
+    <form id="entryForm">
+      <input type="hidden" id="recordId">
+      <div class="form-grid">
+        <div class="field"><label for="entryName">ENTRY NAME *</label><input id="entryName" required maxlength="80" placeholder="Enter registered name"></div>
+        <div class="field"><label for="birdType">TYPE *</label><select id="birdType" required><option value="STAG">STAG</option><option value="COCK">COCK</option></select></div>
+        <div class="field"><label for="address">ADDRESS *</label><input id="address" required maxlength="120" placeholder="Owner address"></div>
+        <div class="field"><label for="owner">OWNER *</label><input id="owner" required maxlength="80" placeholder="Owner name"></div>
+        <div class="field"><label for="weight">WEIGHT (GRAMS) *</label><input id="weight" type="number" min="1" max="10000" step="1" required placeholder="e.g. 2150"></div>
+        <div class="field" id="categoryField"><label for="category">CATEGORY *</label><select id="category"><option value="EARLYBIRD">EARLYBIRD</option><option value="LOCAL">LOCAL</option><option value="NATIONAL">NATIONAL</option><option value="LATEBORN">LATEBORN</option><option value="GENESIS">GENESIS</option></select></div>
+        <div class="section-label" id="stagSection">STAG WINGBAND DETAILS</div>
+        <div class="field" id="wingField"><label for="wingNo">WINGBAND # *</label><input id="wingNo" maxlength="40" placeholder="Wingband number"></div>
+        <div class="field" id="wingTypeField"><label for="wingType">TYPE OF WINGBAND *</label><input id="wingType" maxlength="60" placeholder="Wingband type / issuer"></div>
+      </div>
+      <div class="hint">Fields marked * are required. Stag records require wingband and category details; Cock records do not.</div>
+      <div class="form-actions"><button type="button" class="btn" id="cancelBtn">Cancel</button><button class="btn primary" type="submit">Save entry</button></div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+  const KEY = 'poultry_registry_records_v1';
+  const categories = ['EARLYBIRD','LOCAL','NATIONAL','LATEBORN','GENESIS'];
+  let records = load();
+  let activeView = 'dashboard';
+  const $ = id => document.getElementById(id);
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } }
+  function save(){ localStorage.setItem(KEY, JSON.stringify(records)); render(); }
+  function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function toast(msg){ const el=$('toast'); el.textContent=msg; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2400); }
+  function go(view){ activeView=view; document.querySelectorAll('.view').forEach(v=>v.classList.remove('active')); $(view+'View').classList.add('active'); document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view)); $('pageTitle').textContent=view[0].toUpperCase()+view.slice(1); render(); }
+  document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+  $('allEntriesBtn').onclick=()=>go('entries');
+  function row(r){return `<tr><td><span class="entry-name">${esc(r.entryName)}</span><span class="sub">${esc(r.owner)}</span></td><td><span class="pill ${r.type==='COCK'?'cock':''}">${r.type}</span></td><td>${r.type==='STAG'?`<span class="pill category">${esc(r.category)}</span>`:'—'}</td><td>${Number(r.weight).toLocaleString()} g</td><td>${esc(r.address)}</td><td>${r.type==='STAG'?`${esc(r.wingNo)}<span class="sub">${esc(r.wingType)}</span>`:'—'}</td><td><div class="actions"><button class="btn small" data-edit="${r.id}">Edit</button><button class="btn small danger" data-delete="${r.id}">Delete</button></div></td></tr>`}
+  function table(items){ if(!items.length)return '<div class="empty"><b>No entries found</b>Add a record to get started.</div>'; return `<div class="table-wrap"><table><thead><tr><th>ENTRY / OWNER</th><th>TYPE</th><th>CATEGORY</th><th>WEIGHT</th><th>ADDRESS</th><th>WINGBAND</th><th>ACTIONS</th></tr></thead><tbody>${items.map(row).join('')}</tbody></table></div>`; }
+  function bindActions(root){ root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openModal(records.find(r=>r.id===b.dataset.edit))); root.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{const r=records.find(x=>x.id===b.dataset.delete);if(r&&confirm(`Delete "${r.entryName}"? This cannot be undone.`)){records=records.filter(x=>x.id!==r.id);save();toast('Entry deleted.')}}); }
+  function filtered(){const q=$('searchInput').value.trim().toLowerCase(),t=$('typeFilter').value,c=$('categoryFilter').value;return records.filter(r=>(!t||r.type===t)&&(!c||r.category===c)&&(!q||[r.entryName,r.owner,r.address,r.wingNo].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.createdAt-a.createdAt);}
+  function render(){
+    $('totalStat').textContent=records.length; $('stagStat').textContent=records.filter(r=>r.type==='STAG').length; $('cockStat').textContent=records.filter(r=>r.type==='COCK').length;
+    const recent=[...records].sort((a,b)=>b.createdAt-a.createdAt).slice(0,5);
+    $('recentTable').innerHTML=table(recent); bindActions($('recentTable'));
+    const items=filtered(); $('entryCount').textContent=items.length+' RECORDS'; $('entriesTable').innerHTML=table(items); bindActions($('entriesTable'));
+    const stag=records.filter(r=>r.type==='STAG');
+    $('reportGrid').innerHTML=`<div class="report-card"><strong>${records.length}</strong><span>Total registered entries</span></div><div class="report-card"><strong>${stag.length}</strong><span>Stag records</span></div><div class="report-card"><strong>${records.length-stag.length}</strong><span>Cock records</span></div>`;
+    $('categoryBreakdown').innerHTML=`<div class="table-wrap"><table style="min-width:0"><thead><tr><th>STAG CATEGORY</th><th>ENTRIES</th><th>SHARE OF STAG RECORDS</th></tr></thead><tbody>${categories.map(c=>{let n=stag.filter(r=>r.category===c).length;let pct=stag.length?Math.round(n/stag.length*100):0;return `<tr><td><span class="pill category">${c}</span></td><td>${n}</td><td>${pct}%</td></tr>`}).join('')}</tbody></table></div>`;
+  }
+  $('searchInput').addEventListener('input',render); $('typeFilter').onchange=render; $('categoryFilter').onchange=render;
+  function toggleType(){const stag=$('birdType').value==='STAG';['categoryField','stagSection','wingField','wingTypeField'].forEach(id=>$(id).style.display=stag?'flex':'none');$('stagSection').style.display=stag?'block':'none';$('category').required=stag;$('wingNo').required=stag;$('wingType').required=stag;}
+  $('birdType').onchange=toggleType;
+  function openModal(r=null){$('entryForm').reset();$('recordId').value=r?.id||'';$('modalTitle').textContent=r?'Edit entry':'Add new entry';$('entryName').value=r?.entryName||'';$('birdType').value=r?.type||'STAG';$('address').value=r?.address||'';$('owner').value=r?.owner||'';$('weight').value=r?.weight||'';$('category').value=r?.category||'EARLYBIRD';$('wingNo').value=r?.wingNo||'';$('wingType').value=r?.wingType||'';toggleType();$('entryModal').classList.add('show');}
+  function closeModal(){$('entryModal').classList.remove('show');}
+  $('addBtn').onclick=()=>openModal();$('cancelBtn').onclick=closeModal;$('entryModal').addEventListener('click',e=>{if(e.target===$('entryModal'))closeModal();});
+  $('entryForm').onsubmit=e=>{e.preventDefault();const id=$('recordId').value;const type=$('birdType').value;const entryName=$('entryName').value.trim();const duplicate=records.find(r=>r.entryName.toLowerCase()===entryName.toLowerCase()&&r.id!==id);if(duplicate){toast('An entry with this name already exists.');$('entryName').focus();return;}
+    const data={id:id||crypto.randomUUID(),entryName,type,address:$('address').value.trim(),owner:$('owner').value.trim(),weight:Number($('weight').value),category:type==='STAG'?$('category').value:'',wingNo:type==='STAG' ? $('wingNo').value.trim():'',wingType:type==='STAG' ? $('wingType').value.trim():'',createdAt:id?(records.find(r=>r.id===id)?.createdAt||Date.now()):Date.now()};
+    if(!data.weight||data.weight<1){toast('Enter a valid weight in grams.');return;}
+    if(id)records=records.map(r=>r.id===id?data:r);else records.push(data);
+    save();closeModal();toast(id?'Entry updated.':'Entry saved successfully.');
+  };
+  function exportCSV(){if(!records.length){toast('No records to export.');return;}const cols=['entryName','type','address','owner','weight','category','wingNo','wingType'];const lines=[cols.join(','),...records.map(r=>cols.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))];const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='poultry-registry-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(a.href);toast('CSV export downloaded.');}
+  $('exportBtn').onclick=exportCSV;
+  render();
+})();
+</script>
+</body>
+</html>
